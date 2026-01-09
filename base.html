@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MDJSENDER Pro{% endblock %}</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', path='css/main.css') }}">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-900 text-white">
+    
+    <!-- Navigation -->
+    {% if current_user %}
+    <nav class="bg-gray-800 border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="/dashboard" class="text-xl font-bold text-blue-400">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            MDJSENDER Pro
+                        </a>
+                    </div>
+                    
+                    <!-- Main Navigation -->
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-4">
+                            <a href="/dashboard" class="px-3 py-2 rounded-md text-sm font-medium {{ 'bg-gray-900 text-white' if request.url.path == '/dashboard' else 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                                <i class="fas fa-tachometer-alt mr-2"></i>
+                                Dashboard
+                            </a>
+                            <a href="/smtp" class="px-3 py-2 rounded-md text-sm font-medium {{ 'bg-gray-900 text-white' if request.url.path.startswith('/smtp') else 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                                <i class="fas fa-server mr-2"></i>
+                                SMTP
+                            </a>
+                            <a href="/campaigns" class="px-3 py-2 rounded-md text-sm font-medium {{ 'bg-gray-900 text-white' if request.url.path.startswith('/campaigns') else 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Campaigns
+                            </a>
+                            <a href="/templates" class="px-3 py-2 rounded-md text-sm font-medium {{ 'bg-gray-900 text-white' if request.url.path.startswith('/templates') else 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                                <i class="fas fa-file-code mr-2"></i>
+                                Templates
+                            </a>
+                            <a href="/lists" class="px-3 py-2 rounded-md text-sm font-medium {{ 'bg-gray-900 text-white' if request.url.path.startswith('/lists') else 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                                <i class="fas fa-users mr-2"></i>
+                                Lists
+                            </a>
+                            <a href="/analytics" class="px-3 py-2 rounded-md text-sm font-medium {{ 'bg-gray-900 text-white' if request.url.path.startswith('/analytics') else 'text-gray-300 hover:bg-gray-700 hover:text-white' }}">
+                                <i class="fas fa-chart-bar mr-2"></i>
+                                Analytics
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- User Menu -->
+                <div class="flex items-center">
+                    <div class="ml-3 relative">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-gray-300">{{ current_user.username }}</span>
+                            <a href="/logout" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded-md text-sm font-medium">
+                                <i class="fas fa-sign-out-alt mr-2"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+    {% endif %}
+    
+    <!-- Main Content -->
+    <main class="min-h-screen">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 border-t border-gray-700 mt-auto">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <div class="text-gray-400 text-sm">
+                    <p>© 2024 MDJSENDER Pro. All rights reserved.</p>
+                </div>
+                <div class="text-gray-400 text-sm">
+                    <p>v2.0.0 | <span class="text-green-400"><i class="fas fa-circle text-xs mr-1"></i>System Online</span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', path='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

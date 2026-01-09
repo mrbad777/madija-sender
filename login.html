@@ -1,0 +1,87 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}Login - MDJSENDER Pro{% endblock %}
+
+{% block content %}
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 to-gray-800">
+    <div class="w-full max-w-md">
+        <!-- Logo -->
+        <div class="text-center mb-10">
+            <div class="inline-block p-4 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl mb-4">
+                <i class="fas fa-paper-plane text-white text-4xl"></i>
+            </div>
+            <h1 class="text-3xl font-bold text-white">MDJSENDER Pro</h1>
+            <p class="text-gray-400 mt-2">Professional Mass Email Platform</p>
+        </div>
+        
+        <!-- Login Card -->
+        <div class="bg-gray-800 rounded-2xl shadow-2xl p-8">
+            <h2 class="text-2xl font-bold text-white text-center mb-8">Welcome Back</h2>
+            
+            {% if error %}
+            <div class="mb-6 p-4 bg-red-900/30 border border-red-700 rounded-lg">
+                <div class="flex items-center">
+                    <i class="fas fa-exclamation-circle text-red-400 mr-3"></i>
+                    <span class="text-red-300">{{ error }}</span>
+                </div>
+            </div>
+            {% endif %}
+            
+            <form method="POST" action="/login">
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">
+                            Username
+                        </label>
+                        <input type="text" name="username" required
+                               class="w-full bg-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-300 text-sm font-medium mb-2">
+                            Password
+                        </label>
+                        <input type="password" name="password" required
+                               class="w-full bg-gray-700 text-white rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="remember" name="remember"
+                                   class="h-4 w-4 text-blue-600 bg-gray-700 border-gray-600 rounded">
+                            <label for="remember" class="ml-2 text-gray-300 text-sm">
+                                Remember me
+                            </label>
+                        </div>
+                        <a href="#" class="text-sm text-blue-400 hover:text-blue-300">
+                            Forgot password?
+                        </a>
+                    </div>
+                    
+                    <button type="submit"
+                            class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300">
+                        <i class="fas fa-sign-in-alt mr-2"></i>
+                        Sign In
+                    </button>
+                </div>
+            </form>
+            
+            <div class="mt-8 pt-6 border-t border-gray-700">
+                <p class="text-gray-400 text-center text-sm">
+                    This is a private application. Contact the administrator for access.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="mt-8 text-center">
+            <p class="text-gray-500 text-sm">
+                © 2024 MDJSENDER Pro. Version 2.0.0
+            </p>
+            <p class="text-gray-600 text-xs mt-1">
+                Secure login with AES-256 encryption
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
